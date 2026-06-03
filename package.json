@@ -1,0 +1,49 @@
+{
+  "name": "@perry-lx/ccfg",
+  "version": "1.0.0",
+  "description": "Claude Code Config Manager — 管理 Claude Code settings.json 配置预设的 CLI 工具",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "config",
+    "configuration",
+    "cli",
+    "anthropic"
+  ],
+  "homepage": "https://github.com/yuyanpei/ccfg#readme",
+  "bugs": {
+    "url": "https://github.com/yuyanpei/ccfg/issues"
+  },
+  "license": "MIT",
+  "author": "yuyanpei",
+  "bin": {
+    "ccfg": "./bin/ccfg.js"
+  },
+  "directories": {
+    "bin": "./bin",
+    "src": "./src"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "postinstall.js",
+    "ccfg.bat",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "postinstall": "node postinstall.js",
+    "test": "node src/ccfg.js list",
+    "help": "node bin/ccfg.js --help"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuyanpei/ccfg.git"
+  }
+}

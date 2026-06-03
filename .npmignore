@@ -1,0 +1,6 @@
+# Ignore everything except what "files" in package.json includes
+.gitignore
+*.md~
+*.bat~
+.*
+!ccfg.bat
