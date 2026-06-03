@@ -30,7 +30,6 @@ Claude Code 的配置文件位于 `~/.claude/settings.json`。当需要在不同
 - [常见问题](#常见问题)
 - [卸载](#卸载)
 - [从源码构建](#从源码构建)
-- [发布](#发布)
 - [License](#license)
 
 ---
@@ -45,7 +44,7 @@ Claude Code 的配置文件位于 `~/.claude/settings.json`。当需要在不同
 ### 通过 npm 安装（推荐）
 
 ```bash
-npm install -g @peiron/ccfg
+npm install -g @perry-lx/ccfg
 ```
 
 安装后 `ccfg` 命令即可全局使用。安装脚本会自动创建所需的目录结构（`~/.claude/` 和 `~/.claude/backups/`）。
@@ -206,7 +205,7 @@ $ ccfg diff deepseek glm
 
   [+] env:
     - [deepseek]: (not present)
-    - [glm]: {"ANTHROPIC_BASE_URL": "https://ark.cn-beijing.volces.com/api/coding"}
+    - [glm]: {"ANTHROPIC_BASE_URL": "https://open.bigmodel.cn/api/paas/v4"}
 
   [+] model:
     - [deepseek]: "deepseek-v4-flash"
@@ -354,8 +353,8 @@ ccfg/
 检查你是否从 npm 全局安装了最新版本。之前存在一个 bug（`spawn` 异步导致主进程提前退出），已在 `v1.0.0` 中修复：
 
 ```bash
-npm uninstall -g @peiron/ccfg
-npm install -g @peiron/ccfg
+npm uninstall -g @perry-lx/ccfg
+npm install -g @perry-lx/ccfg
 ```
 
 如果问题依旧，尝试直接运行 `claude --version` 确认 Claude Code 已正确安装并在 PATH 中。
@@ -385,7 +384,7 @@ Claude Code 在启动时读取 `settings.json`，切换配置后需要**重启**
 ## 卸载
 
 ```bash
-npm uninstall -g @peiron/ccfg
+npm uninstall -g @perry-lx/ccfg
 ```
 
 卸载后，`ccfg` 命令将不再可用。已创建的配置预设和备份文件（位于 `~/.claude/`）不会被删除。
@@ -395,26 +394,11 @@ npm uninstall -g @peiron/ccfg
 ## 从源码构建
 
 ```bash
-git clone https://github.com/peiron/ccfg.git
+git clone https://github.com/Perry-LX/ccfg.git
 cd ccfg
 npm install -g .
 # 即可全局使用 ccfg 命令
 ```
-
----
-
-## 发布
-
-```bash
-# 1. 在 npmjs.com 注册账号
-# 2. 登录 npm
-npm login
-
-# 3. 发布（scoped 包需要 --access public）
-npm publish --access public
-```
-
-> **注意**：发布前请修改 `package.json` 中的 `name` 字段为 `@你的npm用户名/ccfg`。
 
 ---
 
